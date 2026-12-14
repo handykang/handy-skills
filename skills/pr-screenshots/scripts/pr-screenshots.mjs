@@ -6,7 +6,7 @@
  *   node pr-screenshots.mjs --key <branch-or-slug> \
  *     --row "Quote detail (390px)" before.png after.png [--figma figma.png] \
  *     [--row "…" - after2.png] \
- *     [--width 280] [--no-diff] [--lang en|ko] \
+ *     [--width 400] [--no-diff] [--lang en|ko] \
  *     [--branch pr-screenshots] [--remote origin] [--host github.com] [--dry-run <dir>]
  */
 import { execFileSync } from "node:child_process";
@@ -38,7 +38,7 @@ const VALUE_FLAGS = {
 function parseArgs(argv) {
   const options = {
     key: "",
-    width: 280,
+    width: 400,
     rows: [],
     isDiffEnabled: true,
     branch: "pr-screenshots",
