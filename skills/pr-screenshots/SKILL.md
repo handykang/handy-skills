@@ -73,7 +73,7 @@ node <skill>/scripts/pr-screenshots.mjs --key <branch-name> \
 
 - `--key` — folder name on the image branch; use the working branch name. Uploading again with the same key replaces that folder.
 - `-` as the before image — new screen; Before shows `(new screen)` and Diff shows `-`.
-- `--width 480` — display width of each image (default 280; use wider for desktop).
+- `--width 600` — display width of each image (default 400; use wider for desktop).
 - `--no-diff` — drop the Diff column (e.g. pure image swaps).
 - `--lang ko` — Korean labels (`화면`, `2.4% 변경`, `(새 화면)`). Match the language of the PR.
 - `--branch` (default `pr-screenshots`), `--remote` (default `origin`), `--host` (default `github.com`; set for GitHub Enterprise).
