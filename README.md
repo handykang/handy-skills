@@ -32,7 +32,7 @@ Claude Code loads a rule when you work on files matching its `paths`. Repo-speci
 **Claude Code (plugin)**
 
 ```
-/plugin marketplace add gyeongseokKang/handy-skills
+/plugin marketplace add handykang/handy-skills
 /plugin install handy-skills@handy-skills
 ```
 
@@ -41,7 +41,7 @@ Then ask for "before/after screenshots for this PR" or "refactor this", or run `
 **Any agent (`skills` CLI)** — copies the skill into the current repo:
 
 ```bash
-npx skills add gyeongseokKang/handy-skills
+npx skills add handykang/handy-skills
 ```
 
 **Manual** — copy the folders under `skills/` into `.claude/skills/` (or your agent's skills folder).
