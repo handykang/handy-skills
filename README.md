@@ -7,6 +7,25 @@ Agent skills I use across repos. Works with Claude Code (plugin) and any agent t
 | Skill | What it does | Result |
 | --- | --- | --- |
 | [`pr-screenshots`](skills/pr-screenshots/SKILL.md) | Captures stable before/after screenshots, uploads them to an image-only branch of the same repo, and prints a `Screen \| Figma \| Before \| After \| Diff` table for the PR body. The Diff column has the changed-pixel ratio, a red overlay, and cropped before\|after close-ups. | <img src="docs/pr-screenshots-result.png" width="480" alt="PR body table with Figma, Before, After and Diff columns"> |
+| [`refactor`](skills/refactor/SKILL.md) | Refactors TypeScript/React in small verified steps: start green, typecheck + test after each step, revert on red, keep refactoring and behavior commits apart. | |
+| [`component-refactor`](skills/component-refactor/SKILL.md) | Reorders one component file (constants → base types → base component → sub-components → helpers) and splits a base component over 80 lines into same-file sub-components. | |
+| [`no-comments`](skills/no-comments/SKILL.md) | Strips comments from a diff or path with a Comment Sicko sub-agent, then fixes what they were apologizing for with names, types, and tests. Warnings become regression tests; external constraints become `docs/constraints/` docs. | |
+
+## Rules
+
+`rules/` holds always-on guidance that the skills build on. Plugins cannot install rules, so copy them into your repo:
+
+| Rule | Loaded for | What it says |
+| --- | --- | --- |
+| [`refactoring/principles.md`](rules/refactoring/principles.md) | `**/*.{ts,tsx}` | 10 refactoring principles and 5 judgments a linter cannot make |
+| [`refactoring/comments.md`](rules/refactoring/comments.md) | `**/*.{ts,tsx,js,jsx,mjs,cjs}` | No comments; names, types, tests instead. Directives and `docs/constraints/` pointers only |
+| [`refactoring/tests.md`](rules/refactoring/tests.md) | test and E2E files | How to write the tests refactoring relies on (Vitest / Testing Library / Playwright) |
+
+```bash
+mkdir -p .claude/rules && cp -r <handy-skills>/rules/refactoring .claude/rules/
+```
+
+Claude Code loads a rule when you work on files matching its `paths`. Repo-specific rules you already have take precedence.
 
 ## Install
 
@@ -17,7 +36,7 @@ Agent skills I use across repos. Works with Claude Code (plugin) and any agent t
 /plugin install handy-skills@handy-skills
 ```
 
-Then ask for "before/after screenshots for this PR" or run `/handy-skills:pr-screenshots`.
+Then ask for "before/after screenshots for this PR" or "refactor this", or run `/handy-skills:<skill>`.
 
 **Any agent (`skills` CLI)** — copies the skill into the current repo:
 
@@ -25,9 +44,9 @@ Then ask for "before/after screenshots for this PR" or run `/handy-skills:pr-scr
 npx skills add gyeongseokKang/handy-skills
 ```
 
-**Manual** — copy `skills/pr-screenshots` into `.claude/skills/` (or your agent's skills folder).
+**Manual** — copy the folders under `skills/` into `.claude/skills/` (or your agent's skills folder).
 
-## Requirements
+## Requirements (pr-screenshots)
 
 - Node 20.11+ and git
 - Playwright in the project (or globally) for capturing
