@@ -1,0 +1,208 @@
+{
+  "meta": {
+    "title": "Example app flows",
+    "lang": "en",
+    "frame": "phone",
+    "columns": [
+      {
+        "key": "figma",
+        "label": "Figma",
+        "short": "Figma",
+        "kind": "figma"
+      },
+      {
+        "key": "web",
+        "label": "Mobile web",
+        "short": "Web",
+        "kind": "web"
+      },
+      {
+        "key": "app",
+        "label": "App",
+        "short": "App",
+        "kind": "app"
+      }
+    ],
+    "surfaces": ["web", "app"],
+    "figma": {
+      "fileKey": "AbCdEf123",
+      "fileName": "Example-App"
+    },
+    "webBases": [
+      {
+        "label": "Local",
+        "value": "http://localhost:3000"
+      },
+      {
+        "label": "Staging",
+        "value": "https://staging.example.com"
+      }
+    ],
+    "defaults": {
+      "webBase": "http://localhost:3000",
+      "appBase": "exp://localhost:8081"
+    },
+    "appLink": "xcrun simctl openurl booted \"{base}/--{path}\"",
+    "audiences": {
+      "guest": {
+        "label": "Guest",
+        "tone": "neutral"
+      },
+      "member": {
+        "label": "Member",
+        "tone": "sky"
+      }
+    },
+    "staleAfterDays": 30
+  },
+  "flows": [
+    {
+      "id": "auth",
+      "group": "Account",
+      "title": "A. Sign in",
+      "subtitle": "Sign in, or sign up first",
+      "cards": [
+        {
+          "id": "login",
+          "title": "1. Sign-in form",
+          "same": true,
+          "position": {
+            "col": 0,
+            "row": 0
+          },
+          "figma": {
+            "node": "1:200",
+            "checkedAt": "2026-12-01"
+          },
+          "web": {
+            "path": "/login",
+            "checkedAt": "2026-12-10"
+          },
+          "app": {
+            "path": "/login",
+            "checkedAt": "2026-12-10"
+          },
+          "access": {
+            "who": ["guest"],
+            "state": "Signed out.",
+            "from": "Header \"Sign in\" button, or any page that needs an account.",
+            "task": "Enter email and password and press \"Sign in\".",
+            "blocked": "Already signed in: redirected to /home."
+          }
+        },
+        {
+          "id": "signup",
+          "title": "2. Sign-up form",
+          "same": false,
+          "note": "The app asks for a phone number first; web asks for email first.",
+          "position": {
+            "col": 0,
+            "row": 1
+          },
+          "figma": null,
+          "web": {
+            "path": "/signup",
+            "checkedAt": "2026-12-10"
+          },
+          "app": {
+            "path": "/signup",
+            "checkedAt": "2026-10-01"
+          },
+          "access": {
+            "who": ["guest"],
+            "from": "\"Create account\" link on the sign-in form."
+          }
+        },
+        {
+          "id": "verify",
+          "title": "3. Email check",
+          "surface": "web",
+          "position": {
+            "col": 1,
+            "row": 1
+          },
+          "figma": null,
+          "web": {
+            "path": "/signup/verify"
+          },
+          "app": null
+        },
+        {
+          "id": "welcome",
+          "title": "4. Welcome tour",
+          "surface": "app",
+          "position": {
+            "col": 1,
+            "row": 2
+          },
+          "figma": null,
+          "web": null,
+          "app": {
+            "path": "/welcome"
+          },
+          "access": {
+            "who": ["member"],
+            "state": "First launch after sign-up."
+          }
+        },
+        {
+          "id": "home",
+          "title": "5. Home",
+          "same": null,
+          "position": {
+            "col": 2,
+            "row": 0
+          },
+          "figma": null,
+          "web": {
+            "path": "/home"
+          },
+          "app": {
+            "path": "/home",
+            "text": "Not captured yet"
+          },
+          "access": {
+            "who": ["member"],
+            "state": "Signed in."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "login",
+          "to": "home",
+          "label": "\"Sign in\""
+        },
+        {
+          "from": "login",
+          "to": "signup",
+          "label": "\"Create account\""
+        },
+        {
+          "from": "signup",
+          "to": "verify",
+          "label": "Submit",
+          "surface": "web"
+        },
+        {
+          "from": "verify",
+          "to": "home",
+          "label": "Link in email",
+          "surface": "web"
+        },
+        {
+          "from": "signup",
+          "to": "welcome",
+          "label": "Submit",
+          "surface": "app"
+        },
+        {
+          "from": "welcome",
+          "to": "home",
+          "label": "\"Start\"",
+          "surface": "app"
+        }
+      ]
+    }
+  ]
+}
