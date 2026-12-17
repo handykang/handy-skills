@@ -7,6 +7,7 @@ Agent skills I use across repos. Works with Claude Code (plugin) and any agent t
 | Skill | What it does | Result |
 | --- | --- | --- |
 | [`pr-screenshots`](skills/pr-screenshots/SKILL.md) | Captures stable before/after screenshots, uploads them to an image-only branch of the same repo, and prints a `Screen \| Figma \| Before \| After \| Diff` table for the PR body. The Diff column has the changed-pixel ratio, a red overlay, and cropped before\|after close-ups. | <img src="docs/pr-screenshots-result.png" width="480" alt="PR body table with Figma, Before, After and Diff columns"> |
+| [`flow-docs`](skills/flow-docs/SKILL.md) | Documents user flows as screen cards (Figma \| web \| app side by side, last-checked dates, entry conditions) and a canvas of thumbnails joined by arrows, rendered to one standalone HTML page. Captures web (Playwright) and app (iOS Simulator / Android emulator) screens, and makes before/after flow images for PRs. | <img src="docs/flow-docs-result.png" width="480" alt="Canvas of sign-in screens joined by web-only and app-only arrows"> |
 | [`refactor`](skills/refactor/SKILL.md) | Refactors TypeScript/React in small verified steps: start green, typecheck + test after each step, revert on red, keep refactoring and behavior commits apart. | |
 | [`component-refactor`](skills/component-refactor/SKILL.md) | Reorders one component file (constants → base types → base component → sub-components → helpers) and splits a base component over 80 lines into same-file sub-components. | |
 | [`no-comments`](skills/no-comments/SKILL.md) | Strips comments from a diff or path with a Comment Sicko sub-agent, then fixes what they were apologizing for with names, types, and tests. Warnings become regression tests; external constraints become `docs/constraints/` docs. | |
@@ -46,6 +47,13 @@ npx skills add handykang/handy-skills
 
 **Manual** — copy the folders under `skills/` into `.claude/skills/` (or your agent's skills folder).
 
+## Requirements (flow-docs)
+
+- Node 20.11+
+- Playwright in the project for web captures and PR images
+- `cwebp` for `.webp` images (`brew install webp`)
+- `xcrun simctl` (Xcode) or `adb` for app captures
+
 ## Requirements (pr-screenshots)
 
 - Node 20.11+ and git
@@ -57,6 +65,8 @@ npx skills add handykang/handy-skills
 ```bash
 cd skills/pr-screenshots/scripts
 npm install
+npm test
+cd ../../flow-docs/scripts
 npm test
 ```
 

@@ -1,8 +1,10 @@
 {
   "name": "handy-skills",
-  "description": "Handy agent skills: PR before/after screenshot tables with visual diffs, and TypeScript/React refactoring (small verified steps, component file order, comment removal).",
-  "version": "0.2.0",
-  "author": { "name": "gyeongseokKang" },
+  "description": "Handy agent skills: PR before/after screenshot tables with visual diffs, screen flow docs (Figma | web | app cards and arrow canvas as one HTML page), and TypeScript/React refactoring (small verified steps, component file order, comment removal).",
+  "version": "0.3.0",
+  "author": {
+    "name": "gyeongseokKang"
+  },
   "repository": "https://github.com/handykang/handy-skills",
   "license": "MIT"
 }
