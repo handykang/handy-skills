@@ -118,8 +118,8 @@ h3 {
 }
 .btn.active {
   color: #fff;
-  background: var(--text);
-  border-color: var(--text);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .btn-xs {
   height: 26px;

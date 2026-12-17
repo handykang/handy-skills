@@ -31,7 +31,6 @@ const TEXT = {
       blocked: "막히면",
     },
     fitAll: "전체 보기",
-    both: "모두",
     only: (label) => `${label}만`,
     onlyBadge: (label) => `${label} 전용`,
     compare: "비교",
@@ -73,7 +72,6 @@ const TEXT = {
       blocked: "If blocked",
     },
     fitAll: "Fit all",
-    both: "All",
     only: (label) => `${label} only`,
     onlyBadge: (label) => `${label} only`,
     compare: "Compare",
@@ -684,7 +682,7 @@ function renderCanvas(flows) {
     ? [
         h("span", { class: "divider" }),
         [
-          ["both", t.both],
+          ["both", meta.surfaces.map(shortLabel).join("+")],
           ...meta.surfaces.map((key) => [key, t.only(shortLabel(key))]),
         ].map(([value, label]) =>
           h(
