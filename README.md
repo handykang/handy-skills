@@ -11,6 +11,17 @@ Agent skills I use across repos. Works with Claude Code (plugin) and any agent t
 | [`refactor`](skills/refactor/SKILL.md) | Refactors TypeScript/React in small verified steps: start green, typecheck + test after each step, revert on red, keep refactoring and behavior commits apart. | |
 | [`component-refactor`](skills/component-refactor/SKILL.md) | Reorders one component file (constants → base types → base component → sub-components → helpers) and splits a base component over 80 lines into same-file sub-components. | |
 | [`no-comments`](skills/no-comments/SKILL.md) | Strips comments from a diff or path with a Comment Sicko sub-agent, then fixes what they were apologizing for with names, types, and tests. Warnings become regression tests; external constraints become `docs/constraints/` docs. | |
+| [`blast-radius`](skills/blast-radius/SKILL.md) | Before shipping, finds what a change can break outside its diff (API data, double renders, other apps sharing a package, timing) and proves the one fact its safety rests on by running real code, not prose. | |
+| [`codebase-gardening`](skills/codebase-gardening/SKILL.md) | Picks one recurring mistake from history (same bug fixed twice, same review comment, growing suppressions), adds the highest-level guard (structure → type → lint → test → docs), proves it fails on a real past case, and opens one PR. Made for scheduled runs. | |
+| [`extract-common`](skills/extract-common/SKILL.md) | Finds one cluster of real duplication, extracts it to the right layer, replaces every call site, and opens one behavior-preserving PR. Refuses thin wrappers, composition repeats and recently handled clusters. Made for scheduled runs. | |
+
+## Works well with
+
+External skills I use next to these. They are maintained upstream, so install them from their source instead of copying them here.
+
+| Skill | Source | Used for |
+| --- | --- | --- |
+| `archify`, `archify-pr` | [archify.si](https://archify.si) (`npx skills add archify.si`) | Architecture, flow and sequence diagrams as standalone HTML, and diagrams for PR bodies |
 
 ## Rules
 
