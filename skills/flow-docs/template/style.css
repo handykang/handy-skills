@@ -530,7 +530,8 @@ h3 {
   justify-content: center;
   min-height: 0;
 }
-.node-frame.frame-phone {
+.node-frame.frame-phone,
+.node-frame.frame-desktop {
   flex: 1;
 }
 .node-frame img {
@@ -544,6 +545,7 @@ h3 {
 }
 .node-frame.frame-desktop img {
   width: 100%;
+  max-height: 100%;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   object-position: top;
