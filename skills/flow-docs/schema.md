@@ -67,6 +67,8 @@
 | `task`    | What users do on this screen                          |
 | `blocked` | What happens when the conditions are not met          |
 
+How to find and write each one: [entry-conditions.md](entry-conditions.md).
+
 ## `edges[]`
 
 | Field        | Meaning                                    |

@@ -1,6 +1,6 @@
 ---
 name: flow-docs
-description: Document user flows as screen cards — Figma | web | app screenshots side by side, entry conditions (who, state, from where, task, what if blocked), and a canvas of screen thumbnails joined by arrows. Renders one standalone HTML page (list + canvas) from a flows.json, captures web (Playwright) and app (iOS Simulator / Android emulator) screens, and makes PR images of changed flows. Use when asked to "document/compare a flow", "flow docs", "screen flow", "플로우 문서", "플로우 그려줘", "웹·앱 화면 비교", to refresh flow screenshots or "최종 확인" dates, or when a PR changes a multi-screen user flow. Not for flows without screens (state machines, API sequences, data flow) — use archify for those.
+description: Document user flows as screen cards — Figma | web | app screenshots side by side, entry conditions (who, state, from where, task, what if blocked), and a canvas of screen thumbnails joined by arrows. Renders one standalone HTML page (list + canvas) from a flows.json, captures web (Playwright) and app (iOS Simulator / Android emulator) screens, and makes PR images of changed flows. Use when asked to "document/compare a flow", "flow docs", "screen flow", "플로우 문서", "플로우 그려줘", "웹·앱 화면 비교", to refresh flow screenshots or "최종 확인" dates, to write or check a screen's entry conditions ("진입 조건", "육하원칙", who can reach a screen and how), or when a PR changes a multi-screen user flow. Not for flows without screens (state machines, API sequences, data flow) — use archify for those.
 ---
 
 # Flow docs
@@ -50,15 +50,16 @@ Rules that keep the docs trustworthy:
 2. **Every screenshot has a date.** When you replace an image, set that column's `checkedAt` to today (`touch.mjs`). Never leave an old image under a new date.
 3. **No matching design frame → `"figma": null`.** Do not pick a "close enough" frame.
 4. **A screen that cannot be reproduced** (payment result, third-party verification) gets no fake capture: remove the card, or set the column's `text` to say why.
-5. **Entry conditions** (`access`): `who` from `meta.audiences`; `state` = the data/account state needed; `from` = where the user comes from (button, menu, push, deep link); `task` = what they do here; `blocked` = what happens when the conditions are not met (redirect, message). Skip `from` when an incoming arrow already says it.
+5. **Entry conditions** (`access`) answer five questions per screen — who (`who`), in which state (`state`), from where (`from`), doing what (`task`), and what happens if not (`blocked`). Where to find each answer in code and how to write it: [entry-conditions.md](entry-conditions.md).
 
 ## Steps — living docs
 
 1. **Lay out the flow**: list the screens in order, then read the code for each transition (router pushes, guards, redirects) and write `cards` with `position {col,row}` and `edges`. Branches that differ by surface get `surface: "web" | "app"` on the edge; a screen that exists on one surface only gets `surface` on the card.
 2. **Capture** (see below) into the project's image folder, `.webp`.
-3. **Fill columns**: `image`, `path` (web path / app route), `node` (Figma node id like `1:234`), `checkedAt`, `note` (difference between this column and the others). Set `same` on the card: `true` all columns match, `false` they differ (explain in the card `note`), `null` not compared.
-4. **Render and check**: `node scripts/render.mjs --data flows.json --out public/flows.html`, open it, check both views. `render.mjs` validates the schema and fails with a list of problems.
-5. **Serve it**: put the HTML where the app serves static files and show it in a page (`<iframe src="/flows.html?view=canvas">`). Render on build so the page never drifts from the data. Query parameters: `view=list|canvas`, `group`, `q` (search), `diff=true`, `mode=both|<surface>`, `flow=<id>` (focus one flow on the canvas), `chrome=0` (hide toolbars).
+3. **Write entry conditions** for each card from the code, following [entry-conditions.md](entry-conditions.md).
+4. **Fill columns**: `image`, `path` (web path / app route), `node` (Figma node id like `1:234`), `checkedAt`, `note` (difference between this column and the others). Set `same` on the card: `true` all columns match, `false` they differ (explain in the card `note`), `null` not compared.
+5. **Render and check**: `node scripts/render.mjs --data flows.json --out public/flows.html`, open it, check both views. `render.mjs` validates the schema and fails with a list of problems.
+6. **Serve it**: put the HTML where the app serves static files and show it in a page (`<iframe src="/flows.html?view=canvas">`). Render on build so the page never drifts from the data. Query parameters: `view=list|canvas`, `group`, `q` (search), `diff=true`, `mode=both|<surface>`, `flow=<id>` (focus one flow on the canvas), `chrome=0` (hide toolbars).
 
 If the project already builds its cards from other sources (markdown, several JSON files), keep that build step and make it output this schema — then call `renderHtml(data)` from `scripts/render.mjs` instead of the CLI.
 
