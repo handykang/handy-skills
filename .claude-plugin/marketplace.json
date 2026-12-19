@@ -5,7 +5,7 @@
     {
       "name": "handy-skills",
       "source": "./",
-      "description": "Handy agent skills: PR before/after screenshot tables with visual diffs, screen flow docs, TypeScript/React refactoring, change impact checks, and scheduled codebase upkeep (gardening, extracting duplication)."
+      "description": "Handy agent skills: PR before/after screenshot tables with visual diffs, screen flow docs, TypeScript/React refactoring, change impact checks, real-tool PR verification, post-ticket retros, and scheduled codebase upkeep (gardening, extracting duplication)."
     }
   ]
 }
