@@ -13,6 +13,8 @@ Agent skills I use across repos. Works with Claude Code (plugin) and any agent t
 | [`no-comments`](skills/no-comments/SKILL.md) | Strips comments from a diff or path with a Comment Sicko sub-agent, then fixes what they were apologizing for with names, types, and tests. Warnings become regression tests; external constraints become `docs/constraints/` docs. | |
 | [`blast-radius`](skills/blast-radius/SKILL.md) | Before shipping, finds what a change can break outside its diff (API data, double renders, other apps sharing a package, timing) and proves the one fact its safety rests on by running real code, not prose. | |
 | [`codebase-gardening`](skills/codebase-gardening/SKILL.md) | Picks one recurring mistake from history (same bug fixed twice, same review comment, growing suppressions), adds the highest-level guard (structure → type → lint → test → docs), proves it fails on a real past case, and opens one PR. Made for scheduled runs. | |
+| [`verify`](skills/verify/SKILL.md) | Checks a change with real tools before a PR: detects web / mobile / library, runs Playwright, simulator or emulator, inspects local DB and API state, runs `blast-radius` and `code-review`, and prints one `## Verification` block for the PR body. | |
+| [`retro`](skills/retro/SKILL.md) | Ten-minute retro after a ticket: lists what tripped the agent up, sorts one-offs from recurring mistakes, picks the highest-level guard for the recurring ones, and hands off to `codebase-gardening`. | |
 | [`extract-common`](skills/extract-common/SKILL.md) | Finds one cluster of real duplication, extracts it to the right layer, replaces every call site, and opens one behavior-preserving PR. Refuses thin wrappers, composition repeats and recently handled clusters. Made for scheduled runs. | |
 
 ## Works well with
@@ -22,6 +24,11 @@ External skills I use next to these. They are maintained upstream, so install th
 | Skill | Source | Used for |
 | --- | --- | --- |
 | `archify`, `archify-pr` | [archify.si](https://archify.si) (`npx skills add archify.si`) | Architecture, flow and sequence diagrams as standalone HTML, and diagrams for PR bodies |
+| `grill-with-docs`, `to-spec`, `to-tickets` | Matt Pocock's skills ([`mattpocock/skills`](https://github.com/mattpocock/skills)) | Step 1 of the [autonomous PR workflow](docs/autonomous-pr-workflow.md): interview against the docs, write the spec, split it into one-issue-one-PR tickets |
+| `make-interfaces-feel-better` | Emil Kowalski (see his site or GitHub for the install command) | Animation and interface polish; the example domain skill in the [merge guard](rules/workflow/merge-guard.md) hook |
+| `code-review`, `autopilot` | Bundled with Claude Code / your agent (availability varies) | Review before the PR, and checks-and-reviews babysitting after it |
+
+The full 7-step flow that ties these together is in [`docs/autonomous-pr-workflow.md`](docs/autonomous-pr-workflow.md).
 
 ## Rules
 
@@ -31,10 +38,11 @@ External skills I use next to these. They are maintained upstream, so install th
 | --- | --- | --- |
 | [`refactoring/principles.md`](rules/refactoring/principles.md) | `**/*.{ts,tsx}` | 10 refactoring principles and 5 judgments a linter cannot make |
 | [`refactoring/comments.md`](rules/refactoring/comments.md) | `**/*.{ts,tsx,js,jsx,mjs,cjs}` | No comments; names, types, tests instead. Directives and `docs/constraints/` pointers only |
+| [`workflow/merge-guard.md`](rules/workflow/merge-guard.md) | `.github/**`, `.claude/**`, migrations | Risk tiers for agent merges, evidence gate for PRs, and hook templates (block merges on high-risk paths, load domain skills) |
 | [`refactoring/tests.md`](rules/refactoring/tests.md) | test and E2E files | How to write the tests refactoring relies on (Vitest / Testing Library / Playwright) |
 
 ```bash
-mkdir -p .claude/rules && cp -r <handy-skills>/rules/refactoring .claude/rules/
+mkdir -p .claude/rules && cp -r <handy-skills>/rules/refactoring <handy-skills>/rules/workflow .claude/rules/
 ```
 
 Claude Code loads a rule when you work on files matching its `paths`. Repo-specific rules you already have take precedence.
