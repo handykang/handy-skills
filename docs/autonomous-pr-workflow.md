@@ -22,6 +22,7 @@ Before any code, settle everything a human would otherwise be asked mid-way: cop
 
 - Ask them all in one pass, not one at a time during implementation.
 - Record the answers as a **Decisions** comment on the issue. The agent treats it as the source of truth and does not re-ask.
+- For user-facing UI, show mockups (including the current screen, more than one option) first, max 2 rounds, then lock or escalate. See [`rules/workflow/ux-and-review.md`](../rules/workflow/ux-and-review.md).
 - A decision that comes up late is a retro item (step 7).
 
 ## 3. Isolated implementation, TDD and domain hooks
@@ -43,6 +44,7 @@ Run [`verify`](../skills/verify/SKILL.md) with `code-review` and [`blast-radius`
 - UI changes: before/after evidence through [`pr-screenshots`](../skills/pr-screenshots/SKILL.md), flows through [`flow-docs`](../skills/flow-docs/SKILL.md).
 - Local DB, API and storage state read directly, not inferred from the UI.
 - Output is one `## Verification` block with a result and evidence per acceptance criterion.
+- Review with a different model family than the implementer, mid or fast tier only (never a flagship model). Cap review ↔ fix at 2-3 rounds, then escalate. If the review model fails, report the exact error instead of silently falling back. Details in [`rules/workflow/ux-and-review.md`](../rules/workflow/ux-and-review.md).
 
 ## 5. Evidence-gated PR and babysitting
 
@@ -80,4 +82,5 @@ Over time the same mistake cannot happen twice, and steps 3 to 6 get lighter.
 - [ ] `evidence` CI check on PRs
 - [ ] Merge-guard hook, `CODEOWNERS` and branch protection for high-risk paths
 - [ ] `shift-left` rule and fix-branch hooks ([`rules/workflow/shift-left.md`](../rules/workflow/shift-left.md))
+- [ ] UX mockup and cross-model review rule ([`rules/workflow/ux-and-review.md`](../rules/workflow/ux-and-review.md))
 - [ ] Scheduled `codebase-gardening` run fed by `retro`
