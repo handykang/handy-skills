@@ -7,7 +7,7 @@ paths:
 
 # UX mockups and cross-model review
 
-Four rules for agent-driven work. They cap the loops that burn the most time and quota, and they stop an agent from reporting a review that never ran.
+Five rules for agent-driven work. They cap the loops that burn the most time and quota, and they stop an agent from reporting a review that never ran.
 
 ## UI mockups first, max 2 rounds
 
@@ -27,6 +27,10 @@ Review and audit a PR with a **different model family** than the one that implem
 | Antigravity | Claude, mid or fast tier |
 
 **Never use a flagship or top-tier model for review** (for example Opus, Carbon, or top Orchestrator tiers). Always use a mid or fast tier (for example Sonnet, Neon, Hydrogen) in review loops.
+
+## Screenshot gate before review or merge
+
+- Before requesting cross-model review or owner merge approval on a UI PR, the PR body must already have the rendered `pr-screenshots` Before/After table. It is mandatory, not optional ([merge-guard](merge-guard.md#evidence)).
 
 ## Convergence cap: 2 to 3 rounds
 

@@ -15,7 +15,7 @@ Scripts live in `scripts/` next to this file (`${CLAUDE_SKILL_DIR}/scripts` in C
 
 ## When to add the table
 
-- Add it when the PR changes something a user can see.
+- It is **required** when the PR changes something a user can see. Never optional, and "e2e passed" does not replace it. Only a concrete blocker, stated under `Not verified` with the exact error, excuses it.
 - Skip it for logic, types, tests, docs, or config only.
 - If the repo has its own PR rules (CLAUDE.md, a PR template, a rule file), those win over the defaults here — section title, language, viewports.
 
