@@ -41,6 +41,7 @@ The full 7-step flow that ties these together is in [`docs/autonomous-pr-workflo
 | [`refactoring/comments.md`](rules/refactoring/comments.md) | `**/*.{ts,tsx,js,jsx,mjs,cjs}` | No comments; names, types, tests instead. Directives and `docs/constraints/` pointers only |
 | [`workflow/merge-guard.md`](rules/workflow/merge-guard.md) | `.github/**`, `.claude/**`, migrations | Risk tiers for agent merges, evidence gate for PRs, and hook templates (block merges on high-risk paths, load domain skills) |
 | [`workflow/shift-left.md`](rules/workflow/shift-left.md) | `.claude/**`, `.github/**` | Run `shift-left` before calling any bug, CI or review fix done; hook templates that remind on fix branches and block finishing without a summary |
+| [`workflow/ux-and-review.md`](rules/workflow/ux-and-review.md) | `.claude/**`, `.github/**` | UI mockups before building (max 2 rounds), cross-model review at mid/fast tier (never flagship), 2-3 round review-fix cap, no silent model fallback |
 | [`refactoring/tests.md`](rules/refactoring/tests.md) | test and E2E files | How to write the tests refactoring relies on (Vitest / Testing Library / Playwright) |
 
 ```bash
