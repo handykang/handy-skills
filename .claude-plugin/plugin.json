@@ -1,7 +1,7 @@
 {
   "name": "handy-skills",
-  "description": "Handy agent skills: PR before/after screenshot tables with visual diffs, screen flow docs (Figma | web | app cards and arrow canvas as one HTML page), TypeScript/React refactoring (small verified steps, component file order, comment removal), change impact checks (blast radius), real-tool PR verification, post-ticket retros, and scheduled codebase upkeep (gardening recurring mistakes, extracting duplication).",
-  "version": "0.5.0",
+  "description": "Handy agent skills: PR before/after screenshot tables with visual diffs, screen flow docs (Figma | web | app cards and arrow canvas as one HTML page), TypeScript/React refactoring (small verified steps, component file order, comment removal), change impact checks (blast radius), real-tool PR verification, post-ticket retros, shift-left guards on every bug and review fix, and scheduled codebase upkeep (gardening recurring mistakes, extracting duplication).",
+  "version": "0.6.0",
   "author": {
     "name": "gyeongseokKang"
   },

@@ -15,6 +15,7 @@ Agent skills I use across repos. Works with Claude Code (plugin) and any agent t
 | [`codebase-gardening`](skills/codebase-gardening/SKILL.md) | Picks one recurring mistake from history (same bug fixed twice, same review comment, growing suppressions), adds the highest-level guard (structure → type → lint → test → docs), proves it fails on a real past case, and opens one PR. Made for scheduled runs. | |
 | [`verify`](skills/verify/SKILL.md) | Checks a change with real tools before a PR: detects web / mobile / library, runs Playwright, simulator or emulator, inspects local DB and API state, runs `blast-radius` and `code-review`, and prints one `## Verification` block for the PR body. | |
 | [`retro`](skills/retro/SKILL.md) | Ten-minute retro after a ticket: lists what tripped the agent up, sorts one-offs from recurring mistakes, picks the highest-level guard for the recurring ones, and hands off to `codebase-gardening`. | |
+| [`shift-left`](skills/shift-left/SKILL.md) | Runs automatically when fixing a bug, CI failure or review comment: finds where the failure was actually caught, picks the leftmost guard layer (structure → types → lint → hook → test → CI gate → docs), proves the guard fails on the pre-fix case, and prints a `## Shift-Left Summary` for the PR body. | |
 | [`extract-common`](skills/extract-common/SKILL.md) | Finds one cluster of real duplication, extracts it to the right layer, replaces every call site, and opens one behavior-preserving PR. Refuses thin wrappers, composition repeats and recently handled clusters. Made for scheduled runs. | |
 
 ## Works well with
@@ -39,6 +40,7 @@ The full 7-step flow that ties these together is in [`docs/autonomous-pr-workflo
 | [`refactoring/principles.md`](rules/refactoring/principles.md) | `**/*.{ts,tsx}` | 10 refactoring principles and 5 judgments a linter cannot make |
 | [`refactoring/comments.md`](rules/refactoring/comments.md) | `**/*.{ts,tsx,js,jsx,mjs,cjs}` | No comments; names, types, tests instead. Directives and `docs/constraints/` pointers only |
 | [`workflow/merge-guard.md`](rules/workflow/merge-guard.md) | `.github/**`, `.claude/**`, migrations | Risk tiers for agent merges, evidence gate for PRs, and hook templates (block merges on high-risk paths, load domain skills) |
+| [`workflow/shift-left.md`](rules/workflow/shift-left.md) | `.claude/**`, `.github/**` | Run `shift-left` before calling any bug, CI or review fix done; hook templates that remind on fix branches and block finishing without a summary |
 | [`refactoring/tests.md`](rules/refactoring/tests.md) | test and E2E files | How to write the tests refactoring relies on (Vitest / Testing Library / Playwright) |
 
 ```bash
