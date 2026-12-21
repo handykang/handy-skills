@@ -24,6 +24,10 @@ The tier is the highest one any changed file reaches. When unsure, treat it as t
 
 A PR that changes UI or behavior is not ready until its body has a `## Verification` block (see the `verify` skill) with at least one of: before/after screenshots, test or command output, or a DB/state check. Docs-only and refactor-only PRs say so instead.
 
+**Hard gate for visible changes.** A PR that changes anything a user can see (UI, CSS/layout, copy, badges, focus rings, popups, icons, menus, states) is **NOT ready for review or merge** without a rendered `Screen | Before | After | Diff` table (or `Screen | Figma | Before | After | Diff`) in the PR body, with images uploaded to an image-only branch (see the `pr-screenshots` skill). Test output, e2e results or prose do not replace it. The only exception is a concrete blocker (for example a native device is unavailable), written under `Not verified` with the exact error.
+
+> Reminder for coordinators and agents: never soften PR instructions for UI evidence with "가능하면", "if convenient" or "optional". Write it as required.
+
 Enforce it in CI so it does not depend on the agent remembering:
 
 ```yaml

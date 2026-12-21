@@ -17,7 +17,7 @@ Look at the diff (`git diff origin/<base>...HEAD --stat`) and the project, then 
 
 | Change | Real check |
 | --- | --- |
-| Web UI | Run the dev server, drive the flow with Playwright, take before/after with `pr-screenshots` |
+| Web UI | Run the dev server, drive the flow with Playwright, take before/after with `pr-screenshots` (**required**, see the gate below) |
 | Mobile UI | Boot the iOS Simulator (`xcrun simctl`) or Android emulator (`adb`), drive the flow (Maestro if the repo has flows), capture with `flow-docs` |
 | API / backend | Call the real endpoint against the local server; check status and body, not just the type |
 | DB / state | Query the local DB or storage before and after; confirm rows, migrations apply and roll back |
@@ -25,6 +25,13 @@ Look at the diff (`git diff origin/<base>...HEAD --stat`) and the project, then 
 | Docs / config only | Run the check that consumes it (link check, config load); say so if nothing runs |
 
 If a tool is missing or the app cannot start, say that in the block. Never fill the gap with "should work".
+
+### Screenshot gate (UI PRs)
+
+`pr-screenshots` is **REQUIRED, never optional and never "if convenient"**, whenever the PR changes anything visible: UI, CSS/layout, copy, badges, focus rings, popups, icons, menus, or states. The PR body needs the rendered `Screen | Before | After | Diff` table (or `Screen | Figma | Before | After | Diff`) with images on an image-only branch.
+
+- Do **not** skip it with "e2e passed", "tests pass" or "looks good in local dev". Those are not visual evidence.
+- The only exception is a concrete blocker (for example a native device is unavailable). State it under `Not verified` with the exact error. Without that, the PR is not ready.
 
 ## 2. Run the project's static checks
 
@@ -34,7 +41,7 @@ Lint, typecheck for each touched app, tests, build. A check that already failed 
 
 - Walk each acceptance criterion in the real runtime. One criterion, one observed result.
 - Try the nearest failure path too (empty state, error response, slow network, first run).
-- Capture evidence at the same time: screenshots through `pr-screenshots` (or `flow-docs` for a flow), test output, or the query result.
+- Capture evidence at the same time: screenshots through `pr-screenshots` (mandatory for any visible change) (or `flow-docs` for a flow), test output, or the query result.
 - When state matters, read it directly (SQL, `curl`, a storage dump) instead of trusting what the UI shows.
 
 ## 4. Look outside the diff
@@ -68,6 +75,7 @@ Rules for the block:
 - Every row has a result and evidence. A row without evidence is ⚠️, not ✅.
 - Do not mark a PR ready while any row is ❌. Fix it or say why it is out of scope.
 - Keep `Not verified` honest. Empty only when it is empty.
+- A UI PR with no rendered screenshot table and no blocker listed under `Not verified` is not ready, whatever the other rows say.
 
 ## 6. Final answer
 
