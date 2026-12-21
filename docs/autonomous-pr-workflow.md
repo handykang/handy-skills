@@ -31,6 +31,10 @@ Before any code, settle everything a human would otherwise be asked mid-way: cop
 - A hook loads the domain skill when its files are edited (for example an animation skill for animation files). Template in [`rules/workflow/merge-guard.md`](../rules/workflow/merge-guard.md#hook-load-the-domain-skill-when-its-files-are-edited).
 - Keep the code in shape as you go: [`refactor`](../skills/refactor/SKILL.md) for small verified steps, [`component-refactor`](../skills/component-refactor/SKILL.md) for file order, [`no-comments`](../skills/no-comments/SKILL.md) for intent in names, types and tests. The matching [rules](../rules/refactoring/) load automatically.
 
+### Bug and review fixes: `shift-left` triggers here
+
+Any time steps 3 to 5 turn into a fix (a bug, a CI failure, a review change request), [`shift-left`](../skills/shift-left/SKILL.md) runs automatically before the fix is called done: name the escape point, pick the leftmost guard layer, prove it fails on the pre-fix case, and add the guard to the PR or open a guard issue. The always-on rule and reminder hooks are in [`rules/workflow/shift-left.md`](../rules/workflow/shift-left.md). Its `## Shift-Left Summary` goes in the PR body next to `## Verification`, and unresolved guards feed `retro` (step 7) and `codebase-gardening`.
+
 ## 4. Real-tool verification and code review
 
 Run [`verify`](../skills/verify/SKILL.md) with `code-review` and [`blast-radius`](../skills/blast-radius/SKILL.md).
@@ -63,6 +67,7 @@ After every ticket run [`retro`](../skills/retro/SKILL.md).
 
 - Look at what actually went wrong: failed CI, review comments, wrong assumptions, flaky checks.
 - One-offs are dropped. Mistakes with a second real case are recurring.
+- `shift-left` summaries from the ticket's fix cycles are the starting evidence; `retro` does not redo that analysis.
 - A recurring mistake gets the highest-level guard that fits (structure → type → lint → hook → test → docs) through a [`codebase-gardening`](../skills/codebase-gardening/SKILL.md) PR, proven to fail on a real past case.
 
 Over time the same mistake cannot happen twice, and steps 3 to 6 get lighter.
@@ -74,4 +79,5 @@ Over time the same mistake cannot happen twice, and steps 3 to 6 get lighter.
 - [ ] Domain-skill hook for the file types that have one
 - [ ] `evidence` CI check on PRs
 - [ ] Merge-guard hook, `CODEOWNERS` and branch protection for high-risk paths
+- [ ] `shift-left` rule and fix-branch hooks ([`rules/workflow/shift-left.md`](../rules/workflow/shift-left.md))
 - [ ] Scheduled `codebase-gardening` run fed by `retro`

@@ -39,6 +39,8 @@ Search history before calling something recurring: `git log --grep`, closed PR r
 
 ## 3. Pick the guard for each recurring item
 
+Escape-point analysis and guard placement for a single bug or review comment belong to [`shift-left`](../shift-left/SKILL.md). Run it for each recurring item (or reuse its `## Shift-Left Summary` if the fix PR already has one) instead of redoing the analysis here.
+
 Choose the **highest** level that works, in this order:
 
 1. **Structure** — remove the wrong path so only one remains.
