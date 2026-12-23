@@ -1,0 +1,17 @@
+lang: ts
+@@ Before | Catching errors silently
+ async function saveProfile(data: ProfileData) {
+   try {
+     await api.put('/profile', data);
+-  } catch {
+-    // ignored: background sync will retry
+   }
+ }
+@@ After | Intent expressed through naming
+ async function saveProfile(data: ProfileData) {
+   try {
+     await api.put('/profile', data);
++  } catch (err) {
++    scheduleBackgroundRetry(err);
+   }
+ }

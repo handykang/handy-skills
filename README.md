@@ -17,6 +17,7 @@ Agent skills I use across repos. Works with Claude Code (plugin) and any agent t
 | [`retro`](skills/retro/SKILL.md) | Ten-minute retro after a ticket: lists what tripped the agent up, sorts one-offs from recurring mistakes, picks the highest-level guard for the recurring ones, and hands off to `codebase-gardening`. | |
 | [`shift-left`](skills/shift-left/SKILL.md) | Runs automatically when fixing a bug, CI failure or review comment: finds where the failure was actually caught, picks the leftmost guard layer (structure → types → lint → hook → test → CI gate → docs), proves the guard fails on the pre-fix case, and prints a `## Shift-Left Summary` for the PR body. | |
 | [`extract-common`](skills/extract-common/SKILL.md) | Finds one cluster of real duplication, extracts it to the right layer, replaces every call site, and opens one behavior-preserving PR. Refuses thin wrappers, composition repeats and recently handled clusters. Made for scheduled runs. | |
+| [`visible-code-diff`](skills/visible-code-diff/SKILL.md) | Renders a plain-text source file into styled Before/After code-card PNG images for articles, blog posts, and slides. Supports `전/후` and `Before/After` badges, syntax highlighting for TypeScript, Python, and shell, and cross-platform Chrome/Chromium rendering. | <img src="docs/visible-code-diff-result.png" width="480" alt="Before and After code cards showing error handling refactored from a silent catch to a named retry function"> |
 
 ## Works well with
 
