@@ -1,0 +1,4 @@
+lang: sh
+@@ | Lint only staged files
+ git diff --cached --name-only --diff-filter=ACMR |
+   xargs npx eslint --max-warnings 0
