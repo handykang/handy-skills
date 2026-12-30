@@ -28,7 +28,7 @@ Before any code, settle everything a human would otherwise be asked mid-way: cop
 ## 3. Isolated implementation, TDD and domain hooks
 
 - One git worktree per issue, so tickets run in parallel without touching each other.
-- `/implement` the ticket with TDD: a failing test first, then the code.
+- `/implement` the ticket with TDD: a failing test first, then the code. A dispatched worker follows the [`execute`](../skills/execute/SKILL.md) loop: scope check, implement, local hard gate, UI Before/After table, PR without merging, structured `worker_done`.
 - A hook loads the domain skill when its files are edited (for example an animation skill for animation files). Template in [`rules/workflow/merge-guard.md`](../rules/workflow/merge-guard.md#hook-load-the-domain-skill-when-its-files-are-edited).
 - Keep the code in shape as you go: [`refactor`](../skills/refactor/SKILL.md) for small verified steps, [`component-refactor`](../skills/component-refactor/SKILL.md) for file order, [`no-comments`](../skills/no-comments/SKILL.md) for intent in names, types and tests. The matching [rules](../rules/refactoring/) load automatically.
 

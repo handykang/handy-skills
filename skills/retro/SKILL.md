@@ -1,6 +1,7 @@
 ---
 name: retro
 description: "Lightweight retrospective after each ticket: list what tripped the agent up (failed CI, review comments, wrong assumptions, flaky checks), sort each item into one-off or recurring, and for recurring ones pick the highest-level guard and hand it to codebase-gardening or a targeted guard issue. Use for \"/retro\", \"retro\", \"회고\", \"이번 티켓에서 뭐가 막혔지\", after a PR merges or is handed off."
+when: "After a ticket merges or is handed off, to sort what tripped the agent up into one-off and recurring mistakes."
 ---
 
 # Retro

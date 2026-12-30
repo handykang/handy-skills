@@ -1,6 +1,7 @@
 ---
 name: shift-left
 description: "Runs automatically whenever you fix a bug, resolve a GitHub/Linear issue, fix a CI failure, or address a PR review comment that caught a mistake: find where the failure was actually caught (production, QA, review, CI, local test, editor), pick the leftmost guard layer that could have blocked it (structure, types, lint, hook, test, CI gate, docs last), prove the guard fails on the pre-fix case, then add it to the fix PR or hand it off. Use for \"/shift-left\", \"shift left\", \"버그 수정\", \"리뷰 코멘트 반영\", \"왜 이게 여기서 잡혔지\", before saying a fix is done."
+when: "Automatically whenever you fix a bug, CI failure, issue or review comment, before saying the fix is done."
 ---
 
 # Shift left

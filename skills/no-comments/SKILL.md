@@ -1,6 +1,7 @@
 ---
 name: no-comments
 description: "Remove comments from a scope (default: the current branch's diff against the default branch) with a Comment Sicko sub-agent, then fix the code the comments were apologizing for with names, extraction, types, and tests. Use before a PR, or for \"remove comments\", \"주석 지워\", \"/no-comments [path]\"."
+when: "Before opening a PR, or when asked to strip comments from a diff or path and move intent into names, types and tests."
 ---
 
 # No comments

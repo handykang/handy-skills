@@ -1,6 +1,7 @@
 ---
 name: visible-code-diff
 description: Render code into styled card images (PNG) for articles and slides. Use for "code card image", "code capture", "before/after code image", "코드 이미지", "코드 카드", "코드 캡처", "전/후 코드", or "/visible-code-diff".
+when: "When an article, blog post or slide needs a Before/After code image rendered from a source file."
 ---
 
 # visible-code-diff

@@ -1,6 +1,7 @@
 ---
 name: refactor
 description: Improve the structure of existing TypeScript/React code without changing behavior, in small verified steps. Use for "refactor", "리팩터링", "extract function", "함수 추출", "rename", "이름 바꾸기", "clean up conditionals", "remove duplication", "중복 제거", "reduce coupling", "code smell", "cleanup", "readability", or when you meet a long function, a god component, or a repeated switch.
+when: "When restructuring TypeScript/React code without changing behavior, or when you meet a long function, god component or repeated switch."
 ---
 
 # refactor

@@ -1,6 +1,7 @@
 ---
 name: blast-radius
 description: "Before shipping, find what a change can break outside its diff, and prove the one fact its safety rests on by running real code rather than writing prose. Use for \"/blast-radius\", \"what could this break?\", \"영향 범위\", \"이거 뭐 깨질 수 있어?\", or when reviewing a small diff that is hard to trust."
+when: "Before shipping a change, when you need to know what it can break outside its diff (shared packages, API data, double renders, timing)."
 disable-model-invocation: true
 ---
 
