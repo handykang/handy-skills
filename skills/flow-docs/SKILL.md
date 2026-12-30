@@ -1,6 +1,7 @@
 ---
 name: flow-docs
 description: Document user flows as screen cards — Figma | web | app screenshots side by side, entry conditions (who, state, from where, task, what if blocked), and a canvas of screen thumbnails joined by arrows. Renders one standalone HTML page (list + canvas) from a flows.json, captures web (Playwright) and app (iOS Simulator / Android emulator) screens, and makes PR images of changed flows. Use when asked to "document/compare a flow", "flow docs", "screen flow", "플로우 문서", "플로우 그려줘", "웹·앱 화면 비교", to refresh flow screenshots or "최종 확인" dates, to write or check a screen's entry conditions ("진입 조건", "육하원칙", who can reach a screen and how), or when a PR changes a multi-screen user flow. Not for flows without screens (state machines, API sequences, data flow) — use archify for those.
+when: "When documenting or checking a multi-screen user flow, a screen's entry conditions, or when a PR changes such a flow."
 ---
 
 # Flow docs

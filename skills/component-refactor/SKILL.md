@@ -1,6 +1,7 @@
 ---
 name: component-refactor
 description: "Reorders a single React component file top to bottom: constants, base component types, base component, sub-components (each with its types right above), then file-private helpers. Splits a base component over 80 lines into same-file sub-components. Only the target file is modified."
+when: "When you create or edit a React component file, or a base component grows past 80 lines."
 ---
 
 # Component file order

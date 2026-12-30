@@ -1,6 +1,7 @@
 ---
 name: verify
 description: "Before opening or updating a PR, check the change with real tools instead of prose: detect the project type (web, mobile, library/CLI), run the real runtime (Playwright, iOS Simulator, Android emulator, Maestro, the test runner), capture before/after evidence, inspect local DB/API state, run blast-radius and code-review, and print one verification block for the PR body. Use for \"/verify\", \"verify this PR\", \"검증해줘\", \"PR 올리기 전에 확인\"."
+when: "Before opening or updating a PR, to check the change with real tools and produce the Verification block."
 ---
 
 # Verify

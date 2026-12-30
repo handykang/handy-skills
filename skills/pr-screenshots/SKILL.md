@@ -1,6 +1,7 @@
 ---
 name: pr-screenshots
 description: Capture before/after screenshots of a UI change, upload them to an image-only branch of the same repo, and put a "Screen | Figma | Before | After | Diff" table in the PR body. Use when a PR changes anything visible (layout, copy, color, modal, button), when asked for "before/after screenshots", "PR screenshots", "visual diff", "스크린샷 표", "before/after 찍어줘", or "/pr-screenshots".
+when: "When a PR changes anything a user can see (layout, copy, color, modal, button) and needs a Before/After table in the body."
 ---
 
 # PR screenshots (before / after / diff)

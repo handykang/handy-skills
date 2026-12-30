@@ -1,6 +1,7 @@
 ---
 name: extract-common
 description: "Find one cluster of real duplication (the same function body, schema, label map or UI block copied across files, or one name with two implementations), extract it into a shared module at the right layer, replace every call site, and open one behavior-preserving refactoring PR. Refuses thin wrappers, composition repeats and re-extractions of recent clusters. Built to run on a schedule; empty runs are normal. Use for \"extract common\", \"중복 추출\", \"공용 모듈로 빼\", \"/extract-common\"."
+when: "On a scheduled run, or when the same function, schema, label map or UI block is copied across files."
 ---
 
 # Extract common

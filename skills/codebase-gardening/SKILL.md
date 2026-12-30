@@ -1,6 +1,7 @@
 ---
 name: codebase-gardening
 description: "Pull one weed: find a kind of mistake that keeps recurring in a codebase (the same bug fixed twice, the same review comment, a copied workaround, growing suppressions), then add the highest-level guard that stops it coming back (structure, type, lint, test, and docs last), prove the guard fails on a real past case, and open one PR. Built to run on a schedule; empty runs are normal. Use for \"codebase gardening\", \"가드닝\", \"반복되는 실수 막기\", \"/codebase-gardening\"."
+when: "On a scheduled run, or when the same bug, review comment or workaround keeps recurring and needs a permanent guard."
 ---
 
 # Codebase gardening
